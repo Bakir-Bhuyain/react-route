@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, NavLink } from 'react-router';
+import { NavLink } from 'react-router';
 import './Header.css'
 const Header = () => {
       return (
@@ -10,6 +10,9 @@ const Header = () => {
                         <NavLink to="/mobiles">Mobile</NavLink>
                         <NavLink to="/laptops">Laptops</NavLink>
                         <NavLink to="/about">About</NavLink>
+                        <NavLink to="/users">Users</NavLink>
+                        <NavLink to="/users2">Users2</NavLink>
+                        <NavLink></NavLink>
                   </nav>
             </div>
       );

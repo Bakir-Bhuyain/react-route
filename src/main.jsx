@@ -1,7 +1,6 @@
-import { Component, StrictMode } from 'react'
+import { StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
-import App from './App.jsx'
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Root from './component/Root/Root.jsx';
@@ -10,6 +9,12 @@ import Mobiles from './component/mobiles/Mobiles.jsx';
 import Laptops from './component/laptops/Laptops.jsx';
 import Header from './component/header/Header.jsx';
 import About from './component/about/About.jsx';
+import Users from './component/Users/Users.jsx';
+import Users2 from './users2/Users2.jsx';
+
+
+const users2Promise = fetch('https://jsonplaceholder.typicode.com/users').then (res => res.json());
+
 
 const router = createBrowserRouter([
 
@@ -17,11 +22,23 @@ const router = createBrowserRouter([
     path: "/",
     Component: Root,
     children: [
-      {index:true, Component:Home},
-      {path:"header", Component:Header}, 
-      {path:"mobiles", Component:Mobiles},
-      {path:"laptops", Component:Laptops},
-      {path:"about", Component:About},
+      { index: true, Component: Home },
+      { path: "header", Component: Header },
+      { path: "mobiles", Component: Mobiles },
+      { path: "laptops", Component: Laptops },
+      { path: "about", Component: About },
+      {
+        path: "users",
+        loader: () =>
+          fetch('https://jsonplaceholder.typicode.com/users'),
+        Component: Users,
+      },
+      {
+        path:"users2",
+        element: <Suspense fallback={<span>Loading...</span>}>
+          <Users2 users2Promise= {users2Promise}></Users2>
+        </Suspense>
+      }
     ]
   },
 
