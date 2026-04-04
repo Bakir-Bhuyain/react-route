@@ -4,7 +4,7 @@ import User from '../user/User';
 
 const Users = () => {
       const usersPromise = useLoaderData();
-      console.log(usersPromise);
+      // console.log(usersPromise);
       return (
             <div>
                   <h1>This is users Page</h1>

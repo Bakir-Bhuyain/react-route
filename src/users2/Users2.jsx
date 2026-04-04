@@ -2,7 +2,7 @@ import React, { use } from 'react';
 
 const Users2 = ({ users2Promise }) => {
       const users2 = use(users2Promise);
-      console.log(users2);
+      // console.log(users2);
       return (
             <div>
                   <h1>
